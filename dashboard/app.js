@@ -22,6 +22,7 @@
   function confName(c) { return c === 2 ? 'High' : c === 1 ? 'Med' : 'Low'; }
   function bySlug(slug) { for (var i = 0; i < D.rows.length; i++) if (D.rows[i][1] === slug) return D.rows[i]; return null; }
   function stepsFor(r) {
+    if (D.ov && D.ov[r[1]]) return D.ov[r[1]];
     var bp = D.bp[r[16]] || D.bp.generic;
     var first = r[4] ? r[4].split('|')[0] : null;
     var chain = first || 'its primary chain';
@@ -203,7 +204,7 @@
       '<div class="stat"><div class="k">Chains</div><div class="v">' + (r[4] ? r[4].split('|').length : 0) + '</div></div></div>' +
       '<h4>How the price is built</h4>' + waterfall(r) +
       (peers ? '<h4>Listed peers in ' + esc(r[3]) + '</h4><table class="plain"><thead><tr><th>Protocol</th><th class="num">TVL</th><th class="num">Mcap</th><th class="num">Mcap/TVL</th></tr></thead><tbody>' + peers + '</tbody></table>' : '') +
-      '<h4>Farm playbook</h4><ol class="steps">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      '<h4>Farm playbook — ' + esc(r[2]) + '</h4><ol class="steps">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       '<h4>Risks</h4><div class="risk">No token is promised by any step of this playbook, and “no token recorded” in the snapshot is not proof that none exists. ' +
       'Implied value is a calibrated range from listed comparables, not a valuation opinion; ' + confName(r[10]).toLowerCase() +
       ' confidence reflects how many listed peers priced this category (' + r[15] + '). Keep positions sized so a total loss is acceptable.</div>';
