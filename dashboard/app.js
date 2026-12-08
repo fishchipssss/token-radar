@@ -52,7 +52,7 @@
   }
 
   function scatter() {
-    var W = 720, H = 250, PL = 46, PB = 22, PT = 8, PR = 8;
+    var W = 720, H = 148, PL = 46, PB = 22, PT = 8, PR = 8;
     var xs = D.rows.map(function (r) { return Math.log10(Math.max(r[5], 1)); });
     var ys = D.rows.map(function (r) { return Math.log10(Math.max(r[8], 1)); });
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
@@ -80,7 +80,7 @@
   }
 
   function sectors() {
-    var W = 460, rowH = 21, PT = 6;
+    var W = 460, rowH = 16, PT = 4;
     var cats = D.cats.filter(function (c) { return c[1] >= 5; }).slice(0, 12);
     var lo = Math.log10(0.02), hi = Math.log10(3);
     var H = PT * 2 + rowH * cats.length;
